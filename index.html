@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSUN Campus Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="bar">
+            <strong>CSUN</strong>
+            <h1>Campus Quiz</h1>
+        </div>
+    </header>
+    <main>
+        <section class="panel" aria-label="Quiz">
+            <div class="stats">
+                <div>Score <strong id="score">0 / 5</strong></div>
+                <div>Time <strong id="time">00:00</strong></div>
+            </div>
+            <div aria-live="polite">
+                <p id="round">Campus challenge</p>
+                <h2 id="prompt">Find five landmarks</h2>
+                <p id="instructions">Double-click each building on the map. The clock starts when you press Start quiz.</p>
+            </div>
+            <button id="start" disabled>Loading map…</button>
+            <ol id="history" aria-label="Answers"></ol>
+            <p id="best">Personal best <strong>—</strong></p>
+        </section>
+        <section class="map-frame" aria-label="Campus map">
+            <div id="map"></div>
+            <p id="status" role="status">Loading the CSUN campus map…</p>
+        </section>
+    </main>
+
+    <!-- Define initMap before Google can call it. Replace only YOUR_API_KEY below. -->
+    <script src="script.js"></script>
+    <script async
+        src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&amp;loading=async&amp;callback=initMap"
+        onerror="mapError()"></script>
+</body>
+</html>

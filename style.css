@@ -1,0 +1,199 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f4f1;
+    color: #202329;
+    font: 16px/1.45 Arial, sans-serif;
+}
+
+header {
+    background: #202329;
+    color: white;
+    border-bottom: 4px solid #d01a39;
+}
+
+.bar, main {
+    width: min(1160px, 94%);
+    margin: auto;
+    display: flex;
+}
+
+.bar {
+    align-items: center;
+    padding: 17px 0;
+}
+
+.bar strong {
+    font-size: 26px;
+    letter-spacing: -1px;
+}
+
+h1 {
+    margin: 0 0 0 18px;
+    padding-left: 18px;
+    border-left: 1px solid #767980;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Keep the question and the map visible together. */
+main {
+    margin: 28px auto;
+    gap: 20px;
+}
+
+.panel, .map-frame {
+    background: white;
+    border: 1px solid #dadbdc;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.panel {
+    width: 345px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stats, li, #best {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stats, #best, #instructions {
+    color: #555b64;
+}
+
+.stats {
+    font-size: 14px;
+    padding-bottom: 19px;
+    border-bottom: 1px solid #dedfe1;
+}
+
+.stats strong {
+    display: block;
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+    color: #202329;
+}
+
+#round {
+    color: #af1230;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin: 25px 0 7px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.13;
+    letter-spacing: -1px;
+}
+
+#instructions {
+    margin: 12px 0 20px;
+}
+
+button {
+    background: #b71133;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font: bold 16px Arial, sans-serif;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #900b26;
+}
+
+button:disabled {
+    background: #626771;
+    cursor: default;
+}
+
+ol {
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+li {
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    font-size: 14px;
+}
+
+.correct {
+    color: #08683d;
+}
+
+.incorrect {
+    color: #b71133;
+}
+
+#best {
+    margin: auto 0 0;
+    padding-top: 18px;
+    border-top: 1px solid #dedfe1;
+    font-size: 14px;
+}
+
+.map-frame {
+    flex: 1;
+    position: relative;
+    min-height: clamp(560px, 78vh, 800px);
+}
+
+#map {
+    position: absolute;
+    inset: 0;
+}
+
+#status {
+    position: absolute;
+    left: 10%;
+    width: 80%;
+    top: 40%;
+    text-align: center;
+    background: white;
+    padding: 14px;
+}
+
+@media (max-width: 760px) {
+    main {
+        flex-direction: column;
+        margin: 12px auto;
+        gap: 12px;
+    }
+
+    .panel {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .map-frame {
+        min-height: 480px;
+    }
+
+    .stats strong {
+        display: inline;
+        font-size: 20px;
+    }
+
+    #round {
+        margin-top: 12px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+}
